@@ -30,3 +30,25 @@ This repository documents the agent roles, guardrails, and first-run checklist. 
 Goal: re-verify a known low-severity error-disclosure finding, map the public API surface of the local lab target, and report only verifier-confirmed findings.
 
 See [docs/first-run-checklist.md](docs/first-run-checklist.md).
+
+## Functions
+
+```bash
+PYTHONPATH=src python3 -m rs_artex_agents.cli validate --config config/agents.json
+PYTHONPATH=src python3 -m rs_artex_agents.cli payloads --config config/agents.json --llm-profile-id 2
+PYTHONPATH=src python3 -m rs_artex_agents.cli check-secrets --root .
+python3 -m pytest -q
+```
+
+- `validate` checks the 5 roles and locked guardrails.
+- `payloads` prints secret-free ARTEX agent/config/tool payloads.
+- `check-secrets` scans the repo for obvious API keys/tokens.
+- `public/index.html` is the static dashboard for Vercel/Cloudflare/Render.
+
+## Publish dashboard
+
+The dashboard is static and secret-free. ARTEX itself stays local/private; only this public team page is published.
+
+- Vercel: deploy this repo, output `public/`.
+- Cloudflare Pages: build command empty, output directory `public`.
+- Render: static site from `render.yaml`, publish path `./public`.
