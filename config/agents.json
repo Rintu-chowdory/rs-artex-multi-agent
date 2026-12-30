@@ -1,1 +1,97 @@
-{"agents":[{"description":"Plans authorized local-lab tests in at most 8 evidence-backed steps; never widens scope.","key":"rs_lab_planner","name":"RS Lab Planner","role":"planner","tools":["list_assets","list_goals","list_findings","get_task_graph","list_task_findings"]},{"description":"Read-only recon of the authorized local lab target: routes, stack, headers, and public API surface.","key":"rs_recon_worker","name":"RS Recon Worker","role":"recon","tools":["list_assets","traffic_search","traffic_get","record_fact","ask_operator"]},{"description":"Read-only Web/API checks on the authorized local lab target, one issue class at a time with evidence.","key":"rs_web_api_worker","name":"RS Web/API Worker","role":"worker","tools":["list_assets","traffic_search","traffic_get","get_finding_traffic","record_fact","report_finding","ask_operator"]},{"description":"Independently re-proves or rejects candidate findings using exact request and response evidence.","key":"rs_verifier","name":"RS Verifier","role":"verifier","tools":["list_assets","list_findings","get_task_graph","list_task_findings","traffic_search","traffic_get","get_finding_traffic","record_fact","ask_operator"]},{"description":"Writes final lab reports from verifier-confirmed findings only, with evidence and no secrets.","key":"rs_report_writer","name":"RS Report Writer","role":"reporter","tools":["get_task_graph","list_task_findings","traffic_get","get_finding_traffic","update_finding_report"]}],"guardrails":{"authorized_targets_only":true,"evidence_required":true,"exact_scope_required":true,"read_only_default":true,"target_gate":true,"turbo":false},"team":"RS ARTEX Multi-Agent"}
+{
+  "agents": [
+    {
+      "description": "Plans authorized local-lab tests in at most 8 evidence-backed steps; never widens scope.",
+      "key": "rs_lab_planner",
+      "name": "RS Lab Planner",
+      "role": "planner",
+      "tools": [
+        "list_assets",
+        "list_goals",
+        "list_findings",
+        "get_task_graph",
+        "list_task_findings"
+      ]
+    },
+    {
+      "description": "Read-only recon of the authorized local lab target: routes, stack, headers, and public API surface.",
+      "key": "rs_recon_worker",
+      "name": "RS Recon Worker",
+      "role": "recon",
+      "tools": [
+        "list_assets",
+        "traffic_search",
+        "traffic_get",
+        "record_fact",
+        "ask_operator"
+      ]
+    },
+    {
+      "description": "Read-only Web/API checks on the authorized local lab target, one issue class at a time with evidence.",
+      "key": "rs_web_api_worker",
+      "name": "RS Web/API Worker",
+      "role": "worker",
+      "tools": [
+        "list_assets",
+        "traffic_search",
+        "traffic_get",
+        "get_finding_traffic",
+        "record_fact",
+        "report_finding",
+        "ask_operator"
+      ]
+    },
+    {
+      "description": "Independently re-proves or rejects candidate findings using exact request and response evidence.",
+      "key": "rs_verifier",
+      "name": "RS Verifier",
+      "role": "verifier",
+      "tools": [
+        "list_assets",
+        "list_findings",
+        "get_task_graph",
+        "list_task_findings",
+        "traffic_search",
+        "traffic_get",
+        "get_finding_traffic",
+        "record_fact",
+        "ask_operator"
+      ]
+    },
+    {
+      "description": "Writes final lab reports from verifier-confirmed findings only, with evidence and no secrets.",
+      "key": "rs_report_writer",
+      "name": "RS Report Writer",
+      "role": "reporter",
+      "tools": [
+        "get_task_graph",
+        "list_task_findings",
+        "traffic_get",
+        "get_finding_traffic",
+        "update_finding_report"
+      ]
+    },
+    {
+      "key": "rs_header_checker",
+      "name": "RS Header Checker",
+      "role": "worker",
+      "description": "Prüft Security Header auf dem autorisierten Lab-Ziel und dokumentiert Evidence.",
+      "tools": [
+        "list_assets",
+        "traffic_search",
+        "traffic_get",
+        "record_fact",
+        "ask_operator"
+      ]
+    }
+  ],
+  "guardrails": {
+    "authorized_targets_only": true,
+    "evidence_required": true,
+    "exact_scope_required": true,
+    "read_only_default": true,
+    "target_gate": true,
+    "turbo": false
+  },
+  "team": "RS ARTEX Multi-Agent"
+}
