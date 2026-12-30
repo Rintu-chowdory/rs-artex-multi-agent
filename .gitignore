@@ -1,0 +1,9 @@
+.env
+.env.*
+*.key
+*.pem
+*.token
+secrets/
+evidence/
+traffic/
+findings-private/
