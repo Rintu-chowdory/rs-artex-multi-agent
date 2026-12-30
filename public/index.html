@@ -3,41 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RS ARTEX Multi-Agent</title>
+<title>RS ARTEX Multi-Agent Dashboard</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#eef2ff}
-main{max-width:980px;margin:auto;padding:48px 20px}
-h1{font-size:42px;margin:0 0 12px}.sub{color:#aeb9d6;font-size:18px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
-.card{background:#151c33;border:1px solid #2a355c;border-radius:18px;padding:20px}
-.card h2{margin:0 0 8px;font-size:20px}.key{color:#8ee6c3;font-family:monospace}
-.guard{margin-top:28px;background:#101a2e;border-left:4px solid #8ee6c3;padding:18px;border-radius:12px;line-height:1.6}
-a{color:#9cc7ff}
+:root{--bg:#050816;--panel:#0d1430;--panel2:#111b3f;--line:#26356e;--text:#eef2ff;--muted:#a9b6dd;--green:#52ffb8;--cyan:#54d9ff;--violet:#9b7bff;--pink:#ff6ad5}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 20% 0,#1b2a6b 0,transparent 35%),radial-gradient(circle at 90% 10%,#3b145f 0,transparent 30%),var(--bg);color:var(--text)}
+main{max-width:1180px;margin:auto;padding:42px 20px 64px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(17,27,63,.75);padding:8px 12px;border-radius:999px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+h1{font-size:clamp(38px,6vw,68px);line-height:.95;margin:18px 0 14px;letter-spacing:-.04em}
+.grad{background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:18px;line-height:1.6;max-width:780px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:30px 0}
+.stat,.card,.panel{background:linear-gradient(160deg,rgba(17,27,63,.92),rgba(9,14,36,.92));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.stat b{font-size:34px;display:block}.stat span{color:var(--muted)}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0;color:var(--muted)}
+.node{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(13,20,48,.85);color:var(--text)}
+.arrow{color:var(--green);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px;margin-top:18px}
+.card{position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet))}
+.card h2{margin:4px 0 8px;font-size:21px}.key{font-family:ui-monospace,monospace;color:var(--green);font-size:13px}
+.card p{color:var(--muted);line-height:1.55}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted)}
+.panel{margin-top:22px}.panel h2{margin-top:0}
+label{color:var(--muted);font-size:14px}input,textarea{width:100%;margin-top:7px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#070d24;color:var(--text)}
+button{padding:13px 18px;border:0;border-radius:13px;background:linear-gradient(90deg,var(--green),var(--cyan));color:#04140d;font-weight:800;cursor:pointer}
+pre{white-space:pre-wrap;overflow:auto;background:#050816;border:1px solid var(--line);padding:16px;border-radius:14px;color:#c9f7df}
+a{color:var(--cyan)}.guard{border-left:4px solid var(--green)}
 </style>
 </head>
 <body>
 <main>
-<h1>RS ARTEX Multi-Agent</h1>
-<p class="sub">Ein 5-Agenten-Team für autorisierte lokale Lab-Tests mit selbst gehostetem ARTEX: planen, recon, prüfen, verifizieren, berichten. Evidence first, Scope exakt, Turbo aus.</p>
-<section class="grid">
-<article class="card"><h2>RS Lab Planner</h2><div class="key">rs_lab_planner</div><p>Maximal 8 Schritte, jeder mit Worker, Aktion und erwarteter Evidence.</p></article>
-<article class="card"><h2>RS Recon Worker</h2><div class="key">rs_recon_worker</div><p>Read-only Mapping von Routen, Stack, Headern und öffentlicher API.</p></article>
-<article class="card"><h2>RS Web/API Worker</h2><div class="key">rs_web_api_worker</div><p>Prüft vereinbarte Issue-Klassen einzeln und liefert Kandidaten mit Evidence.</p></article>
-<article class="card"><h2>RS Verifier</h2><div class="key">rs_verifier</div><p>Beweist oder verwirft Kandidaten unabhängig mit Request + Response.</p></article>
-<article class="card"><h2>RS Report Writer</h2><div class="key">rs_report_writer</div><p>Finaler Report nur aus verifier-bestätigten Findings, ohne Secrets.</p></article>
-<article class="card"><h2>RS Header Checker</h2><div class="key">rs_header_checker</div><p>Prüft Security Header und dokumentiert Request + Response Evidence.</p></article></section>
-<div class="guard"><strong>Guardrails:</strong> nur autorisierte Ziele · exakter Scope · Target Gate an · Turbo aus · read-only als Standard · keine Credential-Guessing/Brute-Force/Destructive Actions · keine Secrets im Repo.</div>
+<div class="top">
+<div>
+<div class="badge"><span class="dot"></span> AGENTIC LAB · LIVE DASHBOARD</div>
+<h1>RS ARTEX<br><span class="grad">Multi-Agent</span></h1>
+<p class="sub">Ein digitales Agenten-Team für autorisierte lokale Lab-Tests: planen, recon, prüfen, verifizieren, berichten. Evidence first. Scope exakt. Turbo aus.</p>
+</div>
+<div class="badge">ARTEX bleibt lokal · Dashboard ist public & secret-free</div>
+</div>
 
-<section class="guard">
-<h2>Eigenen Agenten schreiben</h2>
-<p>Fülle Name, Aufgabe und Regeln aus. Der Builder erstellt dir Prompt + JSON zum Kopieren.</p>
-<label>Agentenname<br><input id="agentName" value="RS Header Checker" style="width:100%;padding:10px;border-radius:8px"></label><br><br>
-<label>Aufgabe<br><textarea id="agentTask" rows="3" style="width:100%;padding:10px;border-radius:8px">Prüfe Security Header auf dem autorisierten Lab-Ziel und dokumentiere Evidence.</textarea></label><br><br>
-<label>Regeln<br><textarea id="agentRules" rows="4" style="width:100%;padding:10px;border-radius:8px">Nur autorisierter Scope. Read-only. Target Gate an, Turbo aus. Keine Credential-Guessing, kein Brute-Force, keine destruktiven Aktionen. Jede Aussage braucht Request + Response Evidence.</textarea></label><br><br>
-<button onclick="buildAgent()" style="padding:12px 18px;border-radius:10px;border:0;background:#8ee6c3;color:#07130d;font-weight:700">Prompt + JSON erstellen</button>
-<pre id="agentOut" style="white-space:pre-wrap;background:#0b1020;padding:16px;border-radius:12px;overflow:auto"></pre>
+<section class="stats">
+<div class="stat"><b>6</b><span>RS Agenten</span></div>
+<div class="stat"><b>14</b><span>Agenten gesamt in ARTEX</span></div>
+<div class="stat"><b>1/3</b><span>Task-6 Ziele erreicht</span></div>
+<div class="stat"><b>01:00</b><span>OpenRouter Free Reset CET</span></div>
 </section>
+
+<div class="flow">
+<span class="node">Planner</span><span class="arrow">→</span>
+<span class="node">Recon</span><span class="arrow">→</span>
+<span class="node">Web/API + Header</span><span class="arrow">→</span>
+<span class="node">Verifier</span><span class="arrow">→</span>
+<span class="node">Report Writer</span>
+</div>
+
+<section class="grid" id="agents"></section>
+
+<section class="panel guard">
+<h2>Guardrails</h2>
+<p>Nur autorisierte Ziele · exakter Scope · Target Gate an · Turbo aus · read-only als Standard · keine Credential-Guessing/Brute-Force/Destructive Actions · keine Secrets im Repo.</p>
+</section>
+
+<section class="panel">
+<h2>Eigenen Agenten schreiben</h2>
+<p style="color:var(--muted)">Name, Aufgabe und Regeln ausfüllen. Der Builder erstellt Prompt + JSON zum Kopieren.</p>
+<label>Agentenname<input id="agentName" value="RS Header Checker"></label><br>
+<label>Aufgabe<textarea id="agentTask" rows="3">Prüfe Security Header auf dem autorisierten Lab-Ziel und dokumentiere Evidence.</textarea></label><br>
+<label>Regeln<textarea id="agentRules" rows="4">Nur autorisierter Scope. Read-only. Target Gate an, Turbo aus. Keine Credential-Guessing, kein Brute-Force, keine destruktiven Aktionen. Jede Aussage braucht Request + Response Evidence.</textarea></label><br>
+<button onclick="buildAgent()">Prompt + JSON erstellen</button>
+<pre id="agentOut"></pre>
+</section>
+
+<p><a href="https://github.com/Rintu-chowdory/rs-artex-multi-agent">GitHub Repo ansehen</a></p>
+</main>
 <script>
+const agents=[
+['RS Lab Planner','rs_lab_planner','Maximal 8 Schritte, jeder mit Worker, Aktion und erwarteter Evidence.','Planner','Tools 5'],
+['RS Recon Worker','rs_recon_worker','Read-only Mapping von Routen, Stack, Headern und öffentlicher API.','Recon','Tools 5'],
+['RS Web/API Worker','rs_web_api_worker','Prüft vereinbarte Issue-Klassen einzeln und liefert Kandidaten mit Evidence.','Worker','Tools 7'],
+['RS Header Checker','rs_header_checker','Prüft Security Header und dokumentiert Request + Response Evidence.','Worker','Tools 5'],
+['RS Verifier','rs_verifier','Beweist oder verwirft Kandidaten unabhängig mit Request + Response.','Verifier','Tools 9'],
+['RS Report Writer','rs_report_writer','Finaler Report nur aus verifier-bestätigten Findings, ohne Secrets.','Reporter','Tools 5']
+];
+document.getElementById('agents').innerHTML=agents.map(a=>`<article class="card"><div class="key">${a[1]}</div><h2>${a[0]}</h2><p>${a[2]}</p><div class="meta"><span class="pill">${a[3]}</span><span class="pill">${a[4]}</span><span class="pill">enabled</span></div></article>`).join('');
 function slugify(v){return 'rs_'+v.toLowerCase().replace(/^rs\s+/,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')}
 function buildAgent(){
  const name=document.getElementById('agentName').value.trim();
@@ -50,7 +100,5 @@ function buildAgent(){
 }
 buildAgent();
 </script>
-<p><a href="https://github.com/Rintu-chowdory/rs-artex-multi-agent">GitHub Repo ansehen</a></p>
-</main>
 </body>
 </html>
