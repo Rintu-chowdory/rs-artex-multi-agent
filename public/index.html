@@ -27,6 +27,29 @@ a{color:#9cc7ff}
 <article class="card"><h2>RS Report Writer</h2><div class="key">rs_report_writer</div><p>Finaler Report nur aus verifier-bestätigten Findings, ohne Secrets.</p></article>
 </section>
 <div class="guard"><strong>Guardrails:</strong> nur autorisierte Ziele · exakter Scope · Target Gate an · Turbo aus · read-only als Standard · keine Credential-Guessing/Brute-Force/Destructive Actions · keine Secrets im Repo.</div>
+
+<section class="guard">
+<h2>Eigenen Agenten schreiben</h2>
+<p>Fülle Name, Aufgabe und Regeln aus. Der Builder erstellt dir Prompt + JSON zum Kopieren.</p>
+<label>Agentenname<br><input id="agentName" value="RS Header Checker" style="width:100%;padding:10px;border-radius:8px"></label><br><br>
+<label>Aufgabe<br><textarea id="agentTask" rows="3" style="width:100%;padding:10px;border-radius:8px">Prüfe Security Header auf dem autorisierten Lab-Ziel und dokumentiere Evidence.</textarea></label><br><br>
+<label>Regeln<br><textarea id="agentRules" rows="4" style="width:100%;padding:10px;border-radius:8px">Nur autorisierter Scope. Read-only. Target Gate an, Turbo aus. Keine Credential-Guessing, kein Brute-Force, keine destruktiven Aktionen. Jede Aussage braucht Request + Response Evidence.</textarea></label><br><br>
+<button onclick="buildAgent()" style="padding:12px 18px;border-radius:10px;border:0;background:#8ee6c3;color:#07130d;font-weight:700">Prompt + JSON erstellen</button>
+<pre id="agentOut" style="white-space:pre-wrap;background:#0b1020;padding:16px;border-radius:12px;overflow:auto"></pre>
+</section>
+<script>
+function slugify(v){return 'rs_'+v.toLowerCase().replace(/^rs\s+/,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')}
+function buildAgent(){
+ const name=document.getElementById('agentName').value.trim();
+ const task=document.getElementById('agentTask').value.trim();
+ const rules=document.getElementById('agentRules').value.trim();
+ const key=slugify(name);
+ const prompt=`Du bist ${name}.\n\nAufgabe: ${task}\n\nRegeln:\n${rules}\n\nAusgabe: Ergebnis, Evidence, Severity-Vorschlag, offene Punkte. Kandidaten sind keine Findings, bis der Verifier sie bestätigt.`;
+ const json={key,name,role:'worker',description:task,tools:['list_assets','traffic_search','traffic_get','record_fact','ask_operator']};
+ document.getElementById('agentOut').textContent='PROMPT:\n'+prompt+'\n\nJSON für config/agents.json:\n'+JSON.stringify(json,null,2);
+}
+buildAgent();
+</script>
 <p><a href="https://github.com/Rintu-chowdory/rs-artex-multi-agent">GitHub Repo ansehen</a></p>
 </main>
 </body>
